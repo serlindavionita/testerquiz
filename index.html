@@ -3,130 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Who Are You Online? Quiz</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
-        .container {
-            max-width: 600px;
-            margin: 50px auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            text-align: center;
-        }
-        .question {
-            margin: 20px 0;
-        }
-        .options {
-            list-style: none;
-            padding: 0;
-        }
-        .options li {
-            margin: 10px 0;
-            padding: 10px;
-            background: #e9e9e9;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        .options li:hover {
-            background: #d0d0d0;
-        }
-        .result {
-            display: none;
-            text-align: center;
-            margin-top: 20px;
-        }
-        .mobile-mockup {
-            position: relative;
-            width: 375px;
-            height: 667px;
-            margin: 20px auto;
-            border: 16px solid #333;
-            border-radius: 36px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-        }
-        .inside { 
-            background: #fff;
-            height: 100%;
-            padding: 20px;
-        }
-    </style>
+    <title>ScreenSense Scrolling Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <div class="container">
-        <h1>Who Are You Online? Quiz</h1>
-        <div class="mobile-mockup">
-            <div class="inside">
-                <div class="question" id="question-container"></div>
-                <ul class="options" id="options-container"></ul>
-                <div class="result" id="result-container">Result will be shown here!</div>
-            </div>
+        <h1>ScreenSense Scrolling Quiz</h1>
+        <div class="quiz-area">
+            <div id="question"></div>
+            <div id="answers"></div>
+            <button id="next">Next</button>
+        </div>
+        <div class="results hidden">
+            <h2>Your Personality Result:</h2>
+            <p id="result"></p>
+            <button id="restart">Restart</button>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progress-bar"></div>
         </div>
     </div>
-    <script>
-        const questions = [
-            { question: "1. How aware are you of your online presence?", options: ["Very Aware", "Somewhat Aware", "Not Aware", "I Don't Care"], category: "Awareness" },
-            { question: "2. How many friends do you connect with online?", options: ["Many", "Some", "Few", "None"], category: "Connection" },
-            { question: "3. How often do you show kindness to others online?", options: ["Always", "Often", "Sometimes", "Never"], category: "Kindness" },
-            { question: "4. Do you empathize with others' online experiences?", options: ["Yes", "Occasionally", "Rarely", "No"], category: "Empathy" },
-            { question: "5. What is your intention when you post online?", options: ["To Help", "To Share", "To Vent", "To Entertain"], category: "Intention" },
-            { question: "6. How comfortable are you sharing personal thoughts online?", options: ["Very Comfortable", "Somewhat Comfortable", "Uncomfortable", "Very Uncomfortable"], category: "Awareness" },
-            { question: "7. Do you often reach out to others for connection?", options: ["Absolutely", "Sometimes", "Rarely", "Never"], category: "Connection" },
-            { question: "8. How important is kindness in online spaces?", options: ["Very Important", "Important", "Somewhat Important", "Not Important"], category: "Kindness" },
-            { question: "9. How do you handle disagreements online?", options: ["Gracefully", "With Challenges", "With Anger", "I Ignore Them"], category: "Empathy" },
-            { question: "10. What motivates you to engage online?", options: ["Helping Others", "Sharing Knowledge", "Curiosity", "Entertainment"], category: "Intention" }
-        ];
-        let currentQuestion = 0;
-        const questionContainer = document.getElementById('question-container');
-        const optionsContainer = document.getElementById('options-container');
-        const resultContainer = document.getElementById('result-container');
-
-        function showQuestion() {
-            const q = questions[currentQuestion];
-            questionContainer.innerText = q.question;
-            optionsContainer.innerHTML = '';
-            q.options.forEach((option, index) => {
-                const li = document.createElement('li');
-                li.innerText = option;
-                li.addEventListener('click', () => selectOption(index));
-                optionsContainer.appendChild(li);
-            });
-        }
-
-        function selectOption(index) {
-            currentQuestion++;
-            if (currentQuestion < questions.length) {
-                showQuestion();
-            } else {
-                showResult();
-            }
-        }
-
-        function showResult() {
-            questionContainer.style.display = 'none';
-            optionsContainer.style.display = 'none';
-            resultContainer.style.display = 'block';
-            // Calculate Results
-            const personality = calculatePersonality();
-            resultContainer.innerText = `Your personality type is: ${personality}!`;
-        }
-
-        function calculatePersonality() {
-            // Logic for calculating personality
-            return 'Poppy'; // Placeholder for actual logic
-        }
-
-        window.onload = showQuestion;
-    </script>
+    <div class="chat-interface">
+        <div class="chat-box" id="chat-box"></div>
+        <input type="text" id="chat-input" placeholder="Type your message...">
+        <button id="send-chat">Send</button>
+        <div class="typing-indicator" id="typing-indicator">User is typing...</div>
+    </div>
 </body>
 </html>
